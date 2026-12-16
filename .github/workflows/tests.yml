@@ -1,0 +1,31 @@
+name: ci
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    container: archlinux:latest
+    steps:
+      - run: pacman -Syu --noconfirm git stow shellcheck
+      - uses: actions/checkout@v4
+      - run: bash tests/run.sh
+
+  install:
+    runs-on: ubuntu-latest
+    container: archlinux:latest
+    steps:
+      - run: pacman -Syu --noconfirm git stow sudo
+      - uses: actions/checkout@v4
+      - name: Utilisateur de test
+        run: |
+          useradd -m tester
+          echo 'tester ALL=(ALL) NOPASSWD: ALL' > /etc/sudoers.d/tester
+          cp -r "$GITHUB_WORKSPACE" /home/tester/arch-hypr
+          chown -R tester:tester /home/tester/arch-hypr
+      - name: install.sh, première exécution
+        run: su tester -c 'cd ~/arch-hypr && ./install.sh'
+      - name: install.sh, seconde exécution (idempotence)
+        run: su tester -c 'cd ~/arch-hypr && ./install.sh'

@@ -1,0 +1,2 @@
+# nom url_du_depot_git
+# exemple : monwidget https://github.com/TON_PSEUDO/monwidget.git

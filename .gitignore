@@ -1,0 +1,9 @@
+# Apps perso : dépôts séparés, clonés par install.sh
+apps/*
+!apps/apps.txt
+
+# Sauvegardes créées par le script et fichiers d'éditeurs
+*.bak
+*.bak.*
+*~
+*.swp

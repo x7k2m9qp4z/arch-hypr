@@ -26,6 +26,6 @@ jobs:
           cp -r "$GITHUB_WORKSPACE" /home/tester/arch-hypr
           chown -R tester:tester /home/tester/arch-hypr
       - name: install.sh, première exécution
-        run: su tester -c 'cd ~/arch-hypr && ./install.sh'
+        run: su tester -c 'cd ~/arch-hypr && ASSUME_YES=1 ./install.sh'
       - name: install.sh, seconde exécution (idempotence)
-        run: su tester -c 'cd ~/arch-hypr && ./install.sh'
+        run: su tester -c 'cd ~/arch-hypr && ASSUME_YES=1 ./install.sh'

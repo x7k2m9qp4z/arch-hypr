@@ -9,9 +9,16 @@ if [ "${1:-}" = "--vm" ]; then VM=1; fi
 list() { sed -e 's/#.*//' -e '/^[[:space:]]*$/d' "$1"; }
 
 echo "==> Paquets"
-list packages.txt | sudo pacman -S --needed -
+PACMAN_OPTS=(--needed)
+if [ "${ASSUME_YES:-0}" = 1 ]; then PACMAN_OPTS+=(--noconfirm); fi
+install_list() {
+  local pkgs
+  mapfile -t pkgs < <(list "$1")
+  sudo pacman -S "${PACMAN_OPTS[@]}" "${pkgs[@]}"
+}
+install_list packages.txt
 if [ "$VM" = 1 ]; then
-  list packages-vm.txt | sudo pacman -S --needed -
+  install_list packages-vm.txt
   sudo systemctl enable --now qemu-guest-agent
 fi
 

@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Fonctions communes aux tests
+# shellcheck disable=SC2034  # utilisé par les scripts qui sourcent ce fichier
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 FAILS=0
 pass() { echo "  ok   $1"; }

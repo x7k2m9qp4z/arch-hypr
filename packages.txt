@@ -10,3 +10,4 @@ wofi
 mesa
 xdg-desktop-portal-hyprland
 ttf-dejavu
+pipewire-jack
